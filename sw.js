@@ -1,11 +1,11 @@
-const CACHE_NAME = 'mr-invoice-pro-v20';
+const CACHE_NAME = 'mr-invoice-pro-v22';
 const CORE_ASSETS = [
   '/',
   '/index.html',
-  '/manifest.json?v=18',
-  '/1793842789444.jpg',
-  '/1793842789444.jpg?v=18',
-  'https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js'
+  '/manifest.json?v=22',
+  '/1795973163853.jpg',
+  'https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js',
+  'https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js'
 ];
 
 self.addEventListener('install', (event) => {
@@ -53,46 +53,4 @@ self.addEventListener('fetch', (event) => {
     url.hostname.includes('zgo.at') ||
     url.hostname.includes('stripe.com')
   ) {
-    event.respondWith(fetch(req, { cache: 'no-store' }));
-    return;
-  }
-
-  if (req.mode === 'navigate' || url.pathname === '/' || url.pathname.endsWith('.html')) {
-    event.respondWith(
-      fetch(req, { cache: 'no-store' })
-        .then((networkRes) => {
-          if (networkRes && networkRes.status === 200 && url.origin === self.location.origin) {
-            const copyIndex = networkRes.clone();
-            const copyRoot = networkRes.clone();
-            caches.open(CACHE_NAME).then((cache) => {
-              cache.put('/index.html', copyIndex);
-              cache.put('/', copyRoot);
-            });
-          }
-          return networkRes;
-        })
-        .catch(() =>
-          caches.match('/index.html')
-            .then((r) => r || caches.match('/') || caches.match(req))
-            .then((r) => r || new Response('Offline', { status: 503, headers: { 'Content-Type': 'text/plain' } }))
-        )
-    );
-    return;
-  }
-
-  event.respondWith(
-    caches.match(req).then((cachedRes) => {
-      const fetchPromise = fetch(req)
-        .then((networkRes) => {
-          if (networkRes && networkRes.status === 200) {
-            const copy = networkRes.clone();
-            caches.open(CACHE_NAME).then((cache) => cache.put(req, copy));
-          }
-          return networkRes;
-        })
-        .catch(() => cachedRes || new Response('', { status: 503 }));
-
-      return cachedRes || fetchPromise;
-    })
-  );
-});
+    
