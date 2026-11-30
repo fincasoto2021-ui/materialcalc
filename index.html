@@ -15,7 +15,9 @@
 <meta property="og:title" content="Mr. Invoice Pro | Official PDF Suite">
 <meta property="og:description" content="Suite ejecutiva de estimados, facturas, notas técnicas de proyectos y contratos legales en PDF con firma digital.">
 <meta property="og:type" content="website">
-<link rel="manifest" href="/manifest.json?v=21">
+<link rel="manifest" href="/manifest.json?v=22">
+<link rel="icon" type="image/jpeg" href="/1795973163853.jpg">
+<link rel="apple-touch-icon" href="/1795973163853.jpg">
 <meta name="theme-color" content="#ffffff">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" defer></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" defer></script>
@@ -101,8 +103,7 @@ header {
   display: flex; justify-content: space-between; align-items: center; gap: 0.4rem;
   margin-top: 0.5rem; padding-top: 0.46rem; border-top: 1px solid var(--line-fine);
   overflow-x: auto; scrollbar-width: none;
-}
-.sub-control-bar::-webkit-scrollbar { display: none; }
+}.sub-control-bar::-webkit-scrollbar { display: none; }
 
 .active-doc-chip {
   background: var(--surface-pill); border: 1px solid var(--line-mid); color: var(--text-dark);
@@ -541,7 +542,6 @@ footer { text-align: center; font-size: 0.74rem; color: var(--text-muted); margi
     </div>
   </div>
 </header>
-
 <div class="suite-drawer-overlay" id="suiteDrawerOverlay" onclick="if(event.target===this)dismissModalCleanly()">
   <div class="suite-drawer-panel" id="suiteDrawerPanel">
     <div class="suite-drawer-head">
@@ -836,7 +836,6 @@ footer { text-align: center; font-size: 0.74rem; color: var(--text-muted); margi
       <button type="button" class="restore-purchase-link" id="ui-restore-link" onclick="openRestorePurchaseModal()">¿Ya pagaste o instalaste la App? Recuperar Compra / Pase Pro</button>
     </div>
   </div>
-
   <div class="history-card">
     <div class="history-header">
       <h3 id="ui-hist-title"><svg class="ico-stroke ico-gold"><use href="#ico-doc"></use></svg><span>Récord de Documentos Pagados</span></h3>
@@ -1673,7 +1672,7 @@ const I18N = {
       promissory: ["Nota Promissória / Confissão de Dívida", "CONFISSÃO DE DÍVIDA", "NPR #", "CREDOR:", "DEVEDOR:", "VALOR RECONHECIDO", "COMPROMISSO INCONDICIONAL DE PAGAMENTO:", "O Devedor reconhece a dívida e compromete-se incondicionalmente a pagar ao Credor a quantia indicada nos prazos acordados.", "Assinatura do Devedor", "Assinatura do Credor", false],
       delivery: ["Comprovante de Entrega / Romaneio", "COMPROVANTE DE ENTREGA", "ENT #", "EXPEDIDO POR:", "RECEBIDO POR:", "VALOR DA MERCADORIA", "CONFIRMAÇÃO DE RECEBIMENTO:", "O recebedor confirma ter conferido e recebido em bom estado os itens e quantidades detalhados acima.", "Recebido por (Assinatura)", "Entregue por", false],
       workorder: ["Ordem de Serviço (OS)", "ORDEM DE SERVIÇOS", "OS #", "EMPRESA / TÉCNICO:", "CLIENTE / LOCAL:", "TOTAL DA ORDEM DE SERVIÇO", "AUTORIZAÇÃO DE SERVIÇO:", "Autorizo a execução das tarefas descritas e certifico sua conclusão no local.", "Assinatura do Cliente", "Assinatura do Técnico", true],
-      po: ["Pedido de Compra (PO)", "PEDIDO DE COMPRA", "PC #", "COMPRADOR / EMPRESA:", "FORNECEDOR:", "TOTAL DO PEDIDO", "AUTORIZAÇÃO DE COMPRA:", "Autoriza-se o fornecimento e faturamento dos itens listados nas quantidades e preços especificados.", "Comprador Autorizado", "Fornecedor", false],
+      po: ["Pedido de Compra (PO)", "PEDIDO DE COMPRA", "PC #", "COMPRADOR / EMPRESA:", "FORNECIDO POR:", "TOTAL DO PEDIDO", "AUTORIZAÇÃO DE COMPRA:", "Autoriza-se o fornecimento e faturamento dos itens listados nas quantidades e preços especificados.", "Comprador Autorizado", "Fornecedor", false],
       receipt: ["Recibo Oficial de Pagamento", "RECIBO DE PAGAMENTO", "REC #", "RECEBIDO POR:", "PAGO POR:", "VALOR TOTAL RECEBIDO", "COMPROVANTE OFICIAL DE PAGAMENTO:", "Este recibo oficial é emitido como comprovante dos pagamentos ou sinais detalhados acima.", "Assinatura do Cliente", "Recebido por", false],
       change: ["Aditivo de Contrato / Serviços Extras", "ADITIVO DE ALTERAÇÃO", "ADT #", "EMPREITEIRO / CONTRATADO:", "CLIENTE:", "TOTAL DO ADITIVO", "APROVAÇÃO DE SERVIÇOS EXTRAS:", "O cliente autoriza as alterações ou trabalhos extras descritos e concorda em somar seu custo ao contrato principal.", "Assinatura do Cliente", "Assinatura do Contratado", true]
     }
@@ -3609,7 +3608,6 @@ function saveAllBuilderState() {
   if (uploadedLogoData) safeSetStorage('mcp_company_logo', uploadedLogoData);
   if (uploadedHwQuoteImg) safeSetStorage('mcp_hw_quote_img', uploadedHwQuoteImg);
 }
-
 function ensureJsPdfLoaded() {
   if (window.jspdf && window.jspdf.jsPDF) return Promise.resolve();
   return new Promise((resolve, reject) => {
@@ -4259,6 +4257,7 @@ function restoreStateOnLoad() {
 
   renderRecentClientsDatalist();
 }
+
 /* ============================================================================
    MÓDULO 1: MI NEGOCIO Y TARJETA DE NEGOCIOS FÍSICA REAL (3.5" x 2" + PNG + QR)
    ============================================================================ */
@@ -5079,7 +5078,7 @@ async function loadAndRenderActiveProject() {
           '<div style="display:flex;align-items:center;gap:0.55rem;flex:1;min-width:0;">' +
             '<span class="proj-qty-code">' + escapeHtml(m.dim || '-') + '</span>' +
             '<span class="proj-ledger-txt" style="font-weight:700;word-break:break-word;">' + escapeHtml(m.area || 'Medida') + '</span>' +
-          '</div>' +
+          </div>' +
           '<button type="button" class="proj-row-del" onclick="removeProjEntry(\'measurements\',' + i + ')">×</button>' +
         '</div>'
       ).join('');
@@ -5627,7 +5626,6 @@ async function toggleHelpRecording() {
 
   if (hlpState === 'paused' && hlpMr && hlpMr.state === 'paused') {
     hlpMr.resume();
-    prjState = prjState;
     hlpState = 'recording';
     btn.className = 'mip-rec-main-btn rec';
     setHelpStatus('Grabación en curso...', false);
